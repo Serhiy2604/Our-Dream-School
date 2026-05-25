@@ -1,0 +1,103 @@
+:root {
+    --bg: #0b0f19;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #38bdf8;
+    --text: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Фонові градієнти */
+.glow { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.3; }
+.glow-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; right: -100px; }
+.glow-2 { width: 300px; height: 300px; background: #6366f1; bottom: -50px; left: -50px; }
+
+header { padding: 50px 20px; text-align: center; }
+.logo { font-size: 1.5rem; font-weight: 300; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px; }
+.logo span { font-weight: 800; color: var(--accent); margin-left: 10px; }
+
+.day-selector { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.day-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.day-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+}
+
+#schedule-container { max-width: 650px; margin: 0 auto; min-height: 450px; padding: 20px; }
+
+.schedule-day { display: none; flex-direction: column; gap: 12px; }
+.schedule-day.active { display: flex; animation: fadeInSlide 0.5s forwards; }
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Картки уроків з вирівнюванням */
+.lesson-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 20px 30px;
+    border-radius: 15px;
+    display: grid;
+    grid-template-columns: 140px 1fr; /* Фіксоване місце для часу */
+    column-gap: 30px; /* Гарантований відступ */
+    align-items: center;
+    transition: 0.3s;
+}
+
+.lesson-card.clickable { cursor: pointer; border-left: 4px solid var(--accent); }
+.lesson-card.clickable:hover { background: rgba(56, 189, 248, 0.08); transform: translateX(5px); }
+
+.time { color: var(--accent); font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.subject { font-weight: 500; font-size: 1.1rem; text-align: left; }
+
+.nav-controls { display: flex; justify-content: center; gap: 20px; margin: 40px 0; }
+.nav-btn { background: none; border: 1px solid var(--border); color: var(--accent); padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.nav-btn:hover { background: var(--accent); color: var(--bg); }
+
+.details-section { max-width: 850px; margin: 80px auto; padding: 20px; }
+.section-title { text-align: center; font-weight: 300; margin-bottom: 40px; font-size: 2rem; }
+
+/* Картки описів з анімацією */
+.detail-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.detail-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.detail-card h3 { color: var(--accent); margin-bottom: 12px; font-size: 1.4rem; }
+.detail-card p { color: #cbd5e1; line-height: 1.6; }
+
+@media (max-width: 500px) {
+    .lesson-card { grid-template-columns: 110px 1fr; column-gap: 15px; padding: 15px; }
+}

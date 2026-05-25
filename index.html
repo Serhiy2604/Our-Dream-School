@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Dream School | Interactive Schedule</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <header>
+        <div class="logo">Our Dream<span>School</span></div>
+        <nav class="day-selector">
+            <button class="day-btn active" onclick="showDay('mon')">Monday</button>
+            <button class="day-btn" onclick="showDay('tue')">Tuesday</button>
+            <button class="day-btn" onclick="showDay('wed')">Wednesday</button>
+            <button class="day-btn" onclick="showDay('thu')">Thursday</button>
+            <button class="day-btn" onclick="showDay('fri')">Friday</button>
+        </nav>
+    </header>
+
+    <main id="schedule-container">
+        <div class="schedule-day active" id="mon">
+            <div class="lesson-card clickable" onclick="scrollToLesson('sleeping-desc')">
+                <div class="time">8:00 - 8:45 AM</div><div class="subject">Sleeping class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('sleeping-desc')">
+                <div class="time">9:00 - 9:45 AM</div><div class="subject">Sleeping class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">10:00 - 10:45 AM</div><div class="subject">Science class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">11:00 - 11:45 AM</div><div class="subject">History class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">12:00 - 12:45 PM</div><div class="subject">History class</div>
+            </div>
+        </div>
+
+        <div class="schedule-day" id="tue">
+            <div class="lesson-card clickable" onclick="scrollToLesson('gaming-desc')">
+                <div class="time">8:00 - 8:45 AM</div><div class="subject">Gaming class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('gaming-desc')">
+                <div class="time">9:00 - 9:45 AM</div><div class="subject">Gaming class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">10:00 - 10:45 AM</div><div class="subject">Math</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">11:00 - 11:45 AM</div><div class="subject">English class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('swimming-desc')">
+                <div class="time">12:00 - 12:45 PM</div><div class="subject">Swimming class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('swimming-desc')">
+                <div class="time">1:00 - 1:45 PM</div><div class="subject">Swimming class</div>
+            </div>
+        </div>
+
+        <div class="schedule-day" id="wed">
+            <div class="lesson-card">
+                <div class="time">8:00 - 8:45 AM</div><div class="subject">English class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">9:00 - 9:45 AM</div><div class="subject">Math</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">10:00 - 10:45 AM</div><div class="subject">Science class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">11:00 - 11:45 AM</div><div class="subject">Science class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('football-desc')">
+                <div class="time">12:00 - 12:45 PM</div><div class="subject">Football class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('football-desc')">
+                <div class="time">1:00 - 1:45 PM</div><div class="subject">Football class</div>
+            </div>
+        </div>
+
+        <div class="schedule-day" id="thu">
+            <div class="lesson-card clickable" onclick="scrollToLesson('bike-desc')">
+                <div class="time">8:00 - 8:45 AM</div><div class="subject">Bike class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('bike-desc')">
+                <div class="time">9:00 - 9:45 AM</div><div class="subject">Bike class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">10:00 - 10:45 AM</div><div class="subject">English class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">11:00 - 11:45 AM</div><div class="subject">Music class</div>
+            </div>
+            <div class="lesson-card">
+                <div class="time">1:00 - 1:45 PM</div><div class="subject">Music class</div>
+            </div>
+        </div>
+
+        <div class="schedule-day" id="fri">
+            <div class="lesson-card clickable" onclick="scrollToLesson('cooking-desc')">
+                <div class="time">8:00 - 8:45 AM</div><div class="subject">Cooking class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('cooking-desc')">
+                <div class="time">9:00 - 9:45 AM</div><div class="subject">Cooking class</div>
+            </div>
+            <div class="lesson-card clickable" onclick="scrollToLesson('cooking-desc')">
+                <div class="time">10:00 - 11:00 AM</div><div class="subject">Cooking class</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevDay()">← Previous</button>
+        <button class="nav-btn" onclick="nextDay()">Next →</button>
+    </div>
+
+    <section class="details-section">
+        <h2 class="section-title">Lesson Descriptions</h2>
+
+        <div id="sleeping-desc" class="detail-card">
+            <h3>Sleeping class</h3>
+            <p>In this class we will be just relaxing. You can sleep,relax,listen to music or just chill.</p>
+        </div>
+
+        <div id="swimming-desc" class="detail-card">
+            <h3>Swimming class</h3>
+            <p>In this class you can learn how to swim or just swim and relax with your friends.</p>
+        </div>
+
+        <div id="gaming-desc" class="detail-card">
+            <h3>Gaming class</h3>
+            <p>In this class we will be gaming. You can take your device from home or borrow from school. You can play any game you want, there are no limits.</p>
+        </div>
+
+        <div id="football-desc" class="detail-card">
+            <h3>Football class</h3>
+            <p>In this class we play football for an hour .We prepare for tournaments against other schools.</p>
+        </div>
+
+        <div id="cooking-desc" class="detail-card">
+            <h3>Cooking class</h3>
+            <p>You can learn how to cook some food in class. At the end of the lesson you can eat whatever you cooked. We will teach students how to cook healthy and tasty.</p>
+        </div>
+
+        <div id="bike-desc" class="detail-card">
+            <h3>Bike</h3>
+            <p>In this class we will ride bikes together. Beginners will learn how to ride a bike, advanced students will ride together around school.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
